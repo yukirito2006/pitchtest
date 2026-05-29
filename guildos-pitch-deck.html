@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuildOS — Pitch Deck 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #080c14;
+  --bg2:     #0e1420;
+  --bg3:     #141d2e;
+  --card:    #111827;
+  --border:  rgba(255,255,255,0.08);
+  --text:    #f0f4ff;
+  --muted:   #7385a8;
+  --dim:     #3d4f6e;
+  --blue:    #4f8ef7;
+  --violet:  #8b5cf6;
+  --teal:    #14b8a6;
+  --amber:   #f59e0b;
+  --green:   #10b981;
+  --red:     #ef4444;
+  --pink:    #ec4899;
+  --grad:    linear-gradient(135deg, #4f8ef7, #8b5cf6);
+  --grad2:   linear-gradient(135deg, #14b8a6, #4f8ef7);
+}
+
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Noto Sans Thai', 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ─── DECK CONTAINER ─── */
+.deck { width: 100vw; height: 100vh; position: relative; }
+
+/* ─── SLIDES ─── */
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 3.5rem 5rem;
+  opacity: 0; pointer-events: none;
+  transform: translateY(24px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.slide.active {
+  opacity: 1; pointer-events: all;
+  transform: translateY(0);
+}
+
+/* ─── NAV ─── */
+.nav-bar {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px;
+  background: rgba(14,20,32,.92);
+  border: 1px solid var(--border);
+  border-radius: 50px; padding: .6rem 1.4rem;
+  z-index: 100; backdrop-filter: blur(16px);
+}
+.nav-btn {
+  background: none; border: none; color: var(--muted);
+  cursor: pointer; font-size: 18px; padding: 4px 8px;
+  border-radius: 8px; transition: all .15s; line-height: 1;
+}
+.nav-btn:hover { color: var(--text); background: rgba(255,255,255,.07); }
+.nav-dots { display: flex; gap: 6px; align-items: center; }
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--dim); cursor: pointer; transition: all .2s;
+}
+.dot.on { background: var(--blue); width: 20px; border-radius: 3px; }
+.slide-num { font-size: 11px; color: var(--muted); min-width: 36px; text-align: center; font-weight: 600; }
+
+/* ─── PROGRESS ─── */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: var(--grad); transition: width .4s ease; z-index: 200;
+}
+
+/* ─── SLIDE LABEL ─── */
+.slide-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: .75rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.slide-tag::before { content: ''; width: 20px; height: 1px; background: var(--blue); }
+
+.slide-h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -1.5px; margin-bottom: 1rem;
+}
+.slide-h2 {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 700; line-height: 1.2;
+  letter-spacing: -.5px; margin-bottom: .75rem;
+}
+.sub { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 680px; }
+
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.teal-text {
+  background: var(--grad2);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.5rem;
+}
+.card.glow-blue { box-shadow: 0 0 0 1px rgba(79,142,247,.25), 0 0 40px rgba(79,142,247,.06); }
+.card.glow-v    { box-shadow: 0 0 0 1px rgba(139,92,246,.25), 0 0 40px rgba(139,92,246,.06); }
+.card.glow-t    { box-shadow: 0 0 0 1px rgba(20,184,166,.25), 0 0 40px rgba(20,184,166,.06); }
+
+/* ─── GRID ─── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+
+/* ─── STAT ─── */
+.stat-big { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -2px; line-height: 1; }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+.stat-sub { font-size: 11px; color: var(--dim); margin-top: 2px; }
+
+/* ─── BADGE ─── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: .3px;
+}
+.b-blue   { background: rgba(79,142,247,.15);  color: #93c5fd; border: 1px solid rgba(79,142,247,.25); }
+.b-violet { background: rgba(139,92,246,.15);  color: #c4b5fd; border: 1px solid rgba(139,92,246,.25); }
+.b-teal   { background: rgba(20,184,166,.15);  color: #5eead4; border: 1px solid rgba(20,184,166,.25); }
+.b-amber  { background: rgba(245,158,11,.15);  color: #fcd34d; border: 1px solid rgba(245,158,11,.25); }
+.b-green  { background: rgba(16,185,129,.15);  color: #6ee7b7; border: 1px solid rgba(16,185,129,.25); }
+.b-red    { background: rgba(239,68,68,.15);   color: #fca5a5; border: 1px solid rgba(239,68,68,.25); }
+
+/* ─── LIST ITEMS ─── */
+.item-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.item-row:last-child { border-bottom: none; }
+.item-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.item-text strong { font-size: 13px; font-weight: 700; display: block; margin-bottom: 2px; }
+.item-text span   { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ─── PILL ROW ─── */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pill {
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid var(--border);
+  font-size: 12px; color: var(--muted);
+  background: var(--bg3);
+}
+
+/* ─── FEATURE BOX ─── */
+.feat-box {
+  border-left: 3px solid;
+  padding: 1rem 1.25rem;
+  border-radius: 0 12px 12px 0;
+  background: rgba(255,255,255,.02);
+}
+.feat-box.blue   { border-color: var(--blue); }
+.feat-box.violet { border-color: var(--violet); }
+.feat-box.teal   { border-color: var(--teal); }
+.feat-box.amber  { border-color: var(--amber); }
+.feat-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.feat-body  { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ─── LOGO MARK ─── */
+.logomark {
+  font-size: 13px; font-weight: 800; letter-spacing: -.5px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.logomark .icon {
+  width: 28px; height: 28px;
+  background: var(--grad);
+  border-radius: 7px; display: flex; align-items: center;
+  justify-content: center; font-size: 13px;
+}
+
+/* ─── COMPARISON TABLE ─── */
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cmp-table th {
+  padding: 10px 14px; font-size: 11px; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase;
+  color: var(--muted); background: var(--bg3);
+  border-bottom: 1px solid var(--border); text-align: left;
+}
+.cmp-table th.hl { color: var(--blue); background: rgba(79,142,247,.07); }
+.cmp-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.cmp-table td.hl { background: rgba(79,142,247,.04); }
+.cmp-table tr:last-child td { border-bottom: none; }
+.ck { color: var(--green); }
+.xx { color: var(--dim); }
+.pt { color: var(--amber); }
+
+/* ─── TIMELINE ─── */
+.timeline { display: flex; gap: 0; position: relative; margin-top: 12px; }
+.tl-item { flex: 1; padding: 0 12px; position: relative; }
+.tl-item::before {
+  content: ''; position: absolute;
+  top: 10px; left: 0; right: 0; height: 2px;
+  background: var(--border);
+}
+.tl-item:first-child::before { left: 50%; }
+.tl-item:last-child::before  { right: 50%; }
+.tl-dot {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid; margin: 0 auto 10px;
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+}
+.tl-phase { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; text-align: center; }
+.tl-name  { font-size: 12px; font-weight: 700; margin: 6px 0 4px; text-align: center; }
+.tl-body  { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.5; }
+
+/* ─── COVER SPECIFIC ─── */
+.cover-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; height: 100%; align-items: center;
+}
+.cover-stats { display: flex; flex-direction: column; gap: 14px; }
+.cover-stat-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.cs-num { font-size: 22px; font-weight: 800; letter-spacing: -1px; min-width: 70px; }
+.cs-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ─── MODEL DIAGRAM ─── */
+.model-center {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; flex-wrap: nowrap;
+}
+.model-box {
+  padding: 16px 20px; border-radius: 14px; text-align: center;
+  min-width: 140px;
+}
+.model-arrow { color: var(--dim); font-size: 20px; padding: 0 8px; flex-shrink: 0; }
+.mb-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.mb-name  { font-size: 13px; font-weight: 700; }
+.mb-sub   { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ─── REVENUE ─── */
+.rev-row {
+  display: flex; align-items: center; gap: 14px; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rev-row:last-child { border-bottom: none; }
+.rev-icon { font-size: 22px; width: 36px; text-align: center; flex-shrink: 0; }
+.rev-info { flex: 1; }
+.rev-name { font-size: 13px; font-weight: 700; }
+.rev-desc { font-size: 12px; color: var(--muted); }
+.rev-num  { font-size: 16px; font-weight: 800; }
+
+/* ─── CTA ─── */
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 12px;
+  background: var(--grad);
+  color: #fff; font-size: 14px; font-weight: 700;
+  border: none; cursor: pointer; font-family: inherit;
+  transition: opacity .2s, transform .15s;
+  text-decoration: none;
+}
+.cta-btn:hover { opacity: .9; transform: translateY(-1px); }
+.cta-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 12px;
+  background: transparent;
+  color: var(--muted); font-size: 14px; font-weight: 600;
+  border: 1px solid var(--border); cursor: pointer; font-family: inherit;
+}
+
+/* ─── SCROLL HINT ─── */
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+.scroll-hint { animation: bob 2s infinite; font-size: 18px; color: var(--dim); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .slide { padding: 2rem; }
+  .cover-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .g3, .g4 { grid-template-columns: 1fr 1fr; }
+  .model-center { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .slide { padding: 1.25rem; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- PROGRESS -->
+  <div class="progress-bar" id="progress"></div>
+
+  <!-- ═══ SLIDE 1: COVER ═══ -->
+  <div class="slide active" id="s0">
+    <div class="cover-grid">
+      <div>
+        <div class="logomark" style="margin-bottom:2rem">
+          <div class="icon">⚔️</div>
+          <span class="grad-text">GuildOS</span>
+        </div>
+        <div class="slide-h1">
+          Community<br>
+          <span class="grad-text">Operating System</span><br>
+          สำหรับชุมชนเกม
+        </div>
+        <p class="sub" style="margin-bottom:2rem">
+          AI Agent ที่เปลี่ยน Facebook Group ธรรมดา<br>
+          ให้เป็น Community ที่บริหารตัวเองได้ — แบบอัตโนมัติ
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <span class="badge b-blue">🤖 AI-Powered</span>
+          <span class="badge b-violet">⚡ B2B2C SaaS</span>
+          <span class="badge b-teal">🎮 Gaming First</span>
+          <span class="badge b-amber">🇹🇭 ตลาดไทย</span>
+        </div>
+      </div>
+      <div class="cover-stats">
+        <div class="cover-stat-row">
+          <div class="cs-num grad-text">41M</div>
+          <div class="cs-text">นักเล่นเกมไทยที่ active<br><span style="color:var(--dim)">อันดับ 2 ใน SEA · We Are Social 2025</span></div>
+        </div>
+        <div class="cover-stat-row">
+          <div class="cs-num teal-text">2,900+</div>
+          <div class="cs-text">กลุ่ม Facebook เกมไทย<br>ที่มีสมาชิก 5,000+ คน</div>
+        </div>
+        <div class="cover-stat-row">
+          <div class="cs-num" style="color:var(--amber)">$393</div>
+          <div class="cs-text">ค่าใช้จ่ายต่อคน/ปีในเกม<br><span style="color:var(--dim)">สูงสุดใน SEA · 49% ยอมจ่าย</span></div>
+        </div>
+        <div class="cover-stat-row">
+          <div class="cs-num" style="color:var(--green)">93.2%</div>
+          <div class="cs-text">อินเทอร์เน็ตไทยเล่นเกม<br><span style="color:var(--dim)">อันดับ 3 ของโลก</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 2: PROBLEM ═══ -->
+  <div class="slide" id="s1">
+    <div class="slide-tag">The Problem</div>
+    <div class="slide-h2">Admin กลุ่มเกมทำทุกอย่างด้วยมือ — แต่<br><span class="grad-text">ปัญหากลับไม่หมดไปไหน</span></div>
+    <div class="g3" style="margin-top:1.5rem; flex:1">
+      <div class="card" style="border-top:3px solid var(--red)">
+        <div style="font-size:28px; margin-bottom:10px">😤</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px">Spam & Toxic ท่วม</div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(239,68,68,.12)">🚫</div><div class="item-text"><span>โพสต์ขายไอดี, โฆษณา, เนื้อหา toxic ทะลักทุกวัน</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(239,68,68,.12)">⏱️</div><div class="item-text"><span>Admin ใช้เวลา 2–4 ชม./วัน กับงาน moderation อย่างเดียว</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(239,68,68,.12)">📉</div><div class="item-text"><span>Spam ลด organic engagement จริงลง 30–50%</span></div></div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--amber)">
+        <div style="font-size:28px; margin-bottom:10px">🔍</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px">หาเพื่อนเล่นยังยาก</div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(245,158,11,.12)">💬</div><div class="item-text"><span>โพสต์หาทีมจมหาย ไม่มีระบบ match ที่แม่นยำ</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(245,158,11,.12)">😡</div><div class="item-text"><span>จับคู่สุ่ม → เล่นแล้ว toxic → คนออกจาก community</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(245,158,11,.12)">📊</div><div class="item-text"><span>ไม่มี data ว่าใครอยากเล่นอะไร เมื่อไหร่</span></div></div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--violet)">
+        <div style="font-size:28px; margin-bottom:10px">📦</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px">Admin หา Sponsor ไม่ได้</div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(139,92,246,.12)">📈</div><div class="item-text"><span>ไม่มี insight report — sponsor ต้องการ data ก่อนจ่ายเงิน</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(139,92,246,.12)">💰</div><div class="item-text"><span>กลุ่ม 100K คน ยังสร้างรายได้ได้น้อยมาก</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(139,92,246,.12)">🧩</div><div class="item-text"><span>ไม่มีเครื่องมือ monetize community อย่างมีระบบ</span></div></div>
+      </div>
+    </div>
+    <div style="margin-top:1.25rem; padding:14px 20px; background:rgba(239,68,68,.06); border:1px solid rgba(239,68,68,.2); border-radius:12px; font-size:13px; color:#fca5a5">
+      ⚡ สรุป: Admin ไทยบริหารชุมชนด้วย Facebook Group ที่ไม่ได้ออกแบบมาสำหรับ gaming community — ไม่มี AI, ไม่มี data, ไม่มีเครื่องมือ monetize
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 3: SOLUTION ═══ -->
+  <div class="slide" id="s2">
+    <div class="slide-tag">The Solution</div>
+    <div class="slide-h2">แนะนำ <span class="grad-text">GuildOS</span><br>Community Operating System ที่ขับเคลื่อนด้วย AI</div>
+    <div class="g2" style="margin-top:1.5rem; flex:1; align-items:start">
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <div class="feat-box blue">
+          <div class="feat-title">🤖 Smart Matchmaker</div>
+          <div class="feat-body">ใช้ Natural Language Processing จับคู่ผู้เล่นตาม role, style การเล่น และ "เคมี" ที่เข้ากัน — ลด toxic จากการ match สุ่ม</div>
+        </div>
+        <div class="feat-box violet">
+          <div class="feat-title">🛡️ AI Moderator</div>
+          <div class="feat-body">คัดกรอง spam, toxic content, โพสต์ขายไอดีผิดกฎ อัตโนมัติ 95% accuracy — Admin ไม่ต้องคอยเฝ้าตลอด 24 ชม.</div>
+        </div>
+        <div class="feat-box teal">
+          <div class="feat-title">📊 Profiling & Data Science</div>
+          <div class="feat-body">วิเคราะห์ behavior ของสมาชิก สร้าง Dynamic Persona และ Segment — Admin ได้ insight report พร้อมนำเสนอ sponsor</div>
+        </div>
+        <div class="feat-box amber">
+          <div class="feat-title">💎 Monetization Engine</div>
+          <div class="feat-body">ระบบ subscription tier, event fee, และ data package ช่วยให้ admin สร้างรายได้จาก community โดยไม่รบกวน member</div>
+        </div>
+      </div>
+      <div>
+        <div class="card glow-blue" style="margin-bottom:14px">
+          <div style="font-size:11px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px">GuildOS Dashboard (Admin View)</div>
+          <div style="background:var(--bg2); border-radius:10px; padding:14px; font-size:12px">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; color:var(--muted); font-size:11px; border-bottom:1px solid var(--border); padding-bottom:8px">
+              <span>⚔️ GuildOS — ROV Thailand Group</span>
+              <span style="color:var(--green)">● Live</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px">
+              <div style="background:rgba(16,185,129,.08); border:1px solid rgba(16,185,129,.2); border-radius:8px; padding:8px; text-align:center">
+                <div style="color:var(--green); font-size:18px; font-weight:800">320K</div>
+                <div style="font-size:10px; color:var(--muted)">Members</div>
+              </div>
+              <div style="background:rgba(79,142,247,.08); border:1px solid rgba(79,142,247,.2); border-radius:8px; padding:8px; text-align:center">
+                <div style="color:var(--blue); font-size:18px; font-weight:800">94</div>
+                <div style="font-size:10px; color:var(--muted)">โพสต์วันนี้</div>
+              </div>
+              <div style="background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.2); border-radius:8px; padding:8px; text-align:center">
+                <div style="color:var(--red); font-size:18px; font-weight:800">3</div>
+                <div style="font-size:10px; color:var(--muted)">Auto-removed</div>
+              </div>
+            </div>
+            <div style="background:rgba(79,142,247,.05); border:1px solid rgba(79,142,247,.15); border-radius:8px; padding:10px; font-size:11px">
+              <div style="color:var(--blue); font-weight:700; margin-bottom:4px">🤖 AI แนะนำ Match ล่าสุด</div>
+              <div style="color:var(--muted)">สมาชิก 5 คนที่ role สมดุล, rank ใกล้กัน — พร้อมลง ROV ช่วงนี้</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <span class="badge b-teal">✓ Supabase Real-time</span>
+          <span class="badge b-blue">✓ LINE / Discord API</span>
+          <span class="badge b-violet">✓ Claude AI Core</span>
+          <span class="badge b-amber">✓ Vibe Coding Dev</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 4: WHY NOW ═══ -->
+  <div class="slide" id="s3">
+    <div class="slide-tag">Market Timing</div>
+    <div class="slide-h2">ทำไมต้อง <span class="grad-text">ตอนนี้</span> — และทำไมต้อง <span class="grad-text">ไทย</span></div>
+    <div class="g4" style="margin-top:1.5rem; margin-bottom:1.25rem">
+      <div class="card">
+        <div class="stat-big grad-text">$2.37B</div>
+        <div class="stat-label">มูลค่าตลาดเกมไทย 2025</div>
+        <div class="stat-sub">CAGR 6.81% ถึงปี 2030</div>
+      </div>
+      <div class="card">
+        <div class="stat-big teal-text">93.2%</div>
+        <div class="stat-label">คนไทยอินเทอร์เน็ตเล่นเกม</div>
+        <div class="stat-sub">อันดับ 3 โลก · สูงกว่า avg 10%</div>
+      </div>
+      <div class="card">
+        <div class="stat-big" style="color:var(--amber)">49%</div>
+        <div class="stat-label">Paying Users</div>
+        <div class="stat-sub">$393/คน/ปี — สูงสุดใน SEA</div>
+      </div>
+      <div class="card">
+        <div class="stat-big" style="color:var(--green)">70%+</div>
+        <div class="stat-label">ค้นพบเกมผ่าน Facebook KOL</div>
+        <div class="stat-sub">FB คือศูนย์กลาง gaming ไทย</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div style="font-size:12px; font-weight:700; color:var(--green); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px">✅ Tailwinds ที่หนุน GuildOS</div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(16,185,129,.1)">📱</div><div class="item-text"><strong>AI ราคาถูกลงมาก</strong><span>Claude / GPT API ให้ build AI feature ได้เร็วและถูกกว่า 5 ปีก่อน 10x</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(16,185,129,.1)">🏆</div><div class="item-text"><strong>eSports ถูกรับรองเป็นกีฬาอาชีพ</strong><span>รัฐบาลไทยสนับสนุน → community เติบโตเร็ว</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(16,185,129,.1)">👥</div><div class="item-text"><strong>Gen Z ใช้ gaming เป็น social hub</strong><span>เกม = พื้นที่สังคม ไม่ใช่แค่ความบันเทิง</span></div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px; font-weight:700; color:var(--red); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px">⚠️ หน้าต่างโอกาสที่ต้องรีบ</div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(239,68,68,.1)">⏰</div><div class="item-text"><strong>ยังไม่มี competitor ในไทย</strong><span>ไม่มีแพลตฟอร์ม community OS สำหรับ gaming ไทยโดยเฉพาะ</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(239,68,68,.1)">📉</div><div class="item-text"><strong>Facebook reach ลดลงทุกปี</strong><span>Admin ต้องการ alternative tool เพื่อรักษา engagement</span></div></div>
+        <div class="item-row"><div class="item-icon" style="background:rgba(239,68,68,.1)">🌏</div><div class="item-text"><strong>Global player มองตลาด SEA</strong><span>ถ้าไม่รีบ foreign player จะเข้ามา localize ก่อน</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 5: PRODUCT ═══ -->
+  <div class="slide" id="s4">
+    <div class="slide-tag">Product Deep Dive</div>
+    <div class="slide-h2"><span class="grad-text">3 AI Agents</span> ที่ทำงานให้ Admin ตลอด 24 ชม.</div>
+    <div class="g3" style="margin-top:1.5rem; flex:1">
+
+      <div class="card glow-blue">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px">
+          <div style="width:40px; height:40px; border-radius:10px; background:rgba(79,142,247,.15); display:flex; align-items:center; justify-content:center; font-size:20px;">🤝</div>
+          <div><div style="font-weight:800; font-size:14px">Smart Matchmaker</div><div style="font-size:11px; color:var(--muted)">AI Agent #1</div></div>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:14px">จับคู่ผู้เล่นด้วย NLP — ไม่ใช่แค่ rank แต่ดู "เคมี" จริง</div>
+        <div style="display:flex; flex-direction:column; gap:8px; font-size:12px">
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(79,142,247,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--blue)">▸</span> วิเคราะห์ Role · Play Style · ช่วงเวลาออนไลน์
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(79,142,247,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--blue)">▸</span> ใช้ภาษาธรรมชาติ "อยากได้คนเล่น Support ช่วงดึก"
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(79,142,247,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--blue)">▸</span> ลด Toxic 40%+ จากการ match ที่ดีขึ้น
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(79,142,247,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--blue)">▸</span> Feedback loop — AI เรียนรู้จาก match ที่สำเร็จ
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">ROV</span><span class="pill">MLBB</span><span class="pill">Valorant</span><span class="pill">PUBG</span>
+        </div>
+      </div>
+
+      <div class="card glow-v">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px">
+          <div style="width:40px; height:40px; border-radius:10px; background:rgba(139,92,246,.15); display:flex; align-items:center; justify-content:center; font-size:20px;">🛡️</div>
+          <div><div style="font-weight:800; font-size:14px">AI Moderator</div><div style="font-size:11px; color:var(--muted)">AI Agent #2</div></div>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:14px">คัดกรองเนื้อหาแย่ก่อนที่จะกระทบชุมชน</div>
+        <div style="display:flex; flex-direction:column; gap:8px; font-size:12px">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(139,92,246,.06); padding:8px; border-radius:8px">
+            <span>🚫 Spam / โฆษณา</span><span style="color:var(--green); font-weight:700">95% acc.</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(139,92,246,.06); padding:8px; border-radius:8px">
+            <span>😡 Toxic / 욕설</span><span style="color:var(--green); font-weight:700">92% acc.</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(139,92,246,.06); padding:8px; border-radius:8px">
+            <span>🔞 เนื้อหาไม่เหมาะสม</span><span style="color:var(--green); font-weight:700">98% acc.</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(139,92,246,.06); padding:8px; border-radius:8px">
+            <span>⏱️ ลดเวลา mod</span><span style="color:var(--violet); font-weight:700">จาก 4h → 20min</span>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Thai NLP</span><span class="pill">Auto-action</span><span class="pill">Appeal system</span>
+        </div>
+      </div>
+
+      <div class="card glow-t">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px">
+          <div style="width:40px; height:40px; border-radius:10px; background:rgba(20,184,166,.15); display:flex; align-items:center; justify-content:center; font-size:20px;">📊</div>
+          <div><div style="font-weight:800; font-size:14px">Profiling Engine</div><div style="font-size:11px; color:var(--muted)">AI Agent #3</div></div>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:14px">เปลี่ยน member data เป็น insight ที่ actionable</div>
+        <div style="display:flex; flex-direction:column; gap:8px; font-size:12px">
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(20,184,166,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--teal)">▸</span> Behavior segmentation อัตโนมัติ
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(20,184,166,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--teal)">▸</span> Synthetic Persona — profile ที่ปรับตาม pattern จริง
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(20,184,166,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--teal)">▸</span> Sponsor-ready report ส่งออก PDF ได้เลย
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; background:rgba(20,184,166,.06); padding:8px; border-radius:8px">
+            <span style="color:var(--teal)">▸</span> Predict churn — แจ้งเตือนก่อนคนจะออก
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Segmentation</span><span class="pill">Cohort</span><span class="pill">Export</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 6: BUSINESS MODEL ═══ -->
+  <div class="slide" id="s5">
+    <div class="slide-tag">Business Model</div>
+    <div class="slide-h2">B2B2C SaaS — ขายให้ <span class="grad-text">Admin</span> เพื่อดูแล <span class="teal-text">Member</span></div>
+    <div class="g2" style="margin-top:1.5rem; flex:1">
+      <div>
+        <!-- Model Diagram -->
+        <div class="card" style="margin-bottom:14px; text-align:center; padding:1.5rem">
+          <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:16px; text-transform:uppercase; letter-spacing:.5px">How GuildOS Works</div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap">
+            <div class="model-box" style="background:rgba(79,142,247,.1); border:1px solid rgba(79,142,247,.25)">
+              <div class="mb-label" style="color:var(--blue)">B (Platform)</div>
+              <div class="mb-name">GuildOS</div>
+              <div class="mb-sub">AI + Data + Tools</div>
+            </div>
+            <div class="model-arrow">→</div>
+            <div class="model-box" style="background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.25)">
+              <div class="mb-label" style="color:var(--violet)">B (Customer)</div>
+              <div class="mb-name">Guild Admin</div>
+              <div class="mb-sub">Group 5K+ members</div>
+            </div>
+            <div class="model-arrow">→</div>
+            <div class="model-box" style="background:rgba(20,184,166,.1); border:1px solid rgba(20,184,166,.25)">
+              <div class="mb-label" style="color:var(--teal)">C (End user)</div>
+              <div class="mb-name">Members</div>
+              <div class="mb-sub">นักเล่นเกม</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue Streams -->
+        <div class="card">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:12px">Revenue Streams</div>
+          <div class="rev-row">
+            <div class="rev-icon">💳</div>
+            <div class="rev-info">
+              <div class="rev-name">Subscription (รายเดือน)</div>
+              <div class="rev-desc">Admin จ่าย tier ตามขนาด group · Starter / Pro / Enterprise</div>
+            </div>
+            <div class="rev-num" style="color:var(--blue)">490–2,990฿</div>
+          </div>
+          <div class="rev-row">
+            <div class="rev-icon">🎯</div>
+            <div class="rev-info">
+              <div class="rev-name">Success Fee (Event)</div>
+              <div class="rev-desc">ส่วนแบ่งจากทัวร์นาเมนต์ / กิจกรรมที่ GuildOS ช่วยจัด</div>
+            </div>
+            <div class="rev-num" style="color:var(--violet)">5–15%</div>
+          </div>
+          <div class="rev-row">
+            <div class="rev-icon">📊</div>
+            <div class="rev-info">
+              <div class="rev-name">Data Insight Package</div>
+              <div class="rev-desc">Trend report สำหรับ brand / publisher ที่อยากเข้าตลาดเกม</div>
+            </div>
+            <div class="rev-num" style="color:var(--teal)">5K–50K฿</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- Pricing Tiers -->
+        <div class="card glow-blue" style="margin-bottom:14px">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:12px">Pricing Tiers</div>
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <div style="padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--bg2)">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px">
+                <span style="font-weight:700; font-size:13px">🟢 Starter</span>
+                <span style="color:var(--blue); font-weight:800">฿490/เดือน</span>
+              </div>
+              <div style="font-size:11px; color:var(--muted)">กลุ่ม 5K–30K · AI Mod + Basic Match · รายงานรายเดือน</div>
+            </div>
+            <div style="padding:12px; border-radius:10px; border:1px solid rgba(79,142,247,.4); background:rgba(79,142,247,.06)">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px; align-items:center">
+                <span style="font-weight:700; font-size:13px">⭐ Pro <span style="font-size:10px; background:var(--blue); color:#fff; padding:2px 6px; border-radius:20px; margin-left:4px">Popular</span></span>
+                <span style="color:var(--blue); font-weight:800">฿1,490/เดือน</span>
+              </div>
+              <div style="font-size:11px; color:var(--muted)">กลุ่ม 30K–150K · Full AI Suite + Profiling + Sponsor Report</div>
+            </div>
+            <div style="padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--bg2)">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px">
+                <span style="font-weight:700; font-size:13px">🏆 Enterprise</span>
+                <span style="color:var(--violet); font-weight:800">฿2,990+/เดือน</span>
+              </div>
+              <div style="font-size:11px; color:var(--muted)">กลุ่ม 150K+ · Custom AI + API + White-label + Dedicated CS</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px; font-weight:700; color:var(--green); margin-bottom:8px">📈 Unit Economics (ตัวอย่าง)</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px">
+            <div style="background:rgba(16,185,129,.06); border:1px solid rgba(16,185,129,.15); border-radius:8px; padding:8px; text-align:center">
+              <div style="font-size:18px; font-weight:800; color:var(--green)">100</div>
+              <div style="color:var(--muted)">Admin ลูกค้า Pro</div>
+            </div>
+            <div style="background:rgba(16,185,129,.06); border:1px solid rgba(16,185,129,.15); border-radius:8px; padding:8px; text-align:center">
+              <div style="font-size:18px; font-weight:800; color:var(--green)">149K฿</div>
+              <div style="color:var(--muted)">MRR เดือนแรก</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 7: VALUE PROPOSITION ═══ -->
+  <div class="slide" id="s6">
+    <div class="slide-tag">Value Proposition</div>
+    <div class="slide-h2">คุณค่าที่ <span class="grad-text">GuildOS</span> มอบให้<br>ทุกฝ่ายในระบบ</div>
+    <div class="g3" style="margin-top:1.5rem; flex:1">
+      <div class="card glow-v" style="display:flex; flex-direction:column">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem">
+          <div style="width:44px; height:44px; border-radius:12px; background:rgba(139,92,246,.15); display:flex; align-items:center; justify-content:center; font-size:22px">👑</div>
+          <div>
+            <div style="font-weight:800; font-size:15px">Guild Admin</div>
+            <div style="font-size:11px; color:var(--muted)">กลุ่มเกม Facebook 5K+ คน</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1">
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(16,185,129,.1)">⏱️</div>
+            <div class="item-text"><strong>ประหยัดเวลา 90%</strong><span>AI ทำ moderation ให้อัตโนมัติ จาก 4 ชม./วัน เหลือ 20 นาที</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(79,142,247,.1)">📈</div>
+            <div class="item-text"><strong>สมาชิกเพิ่มเร็วขึ้น</strong><span>Community ที่ clean และ active ดึงดูดคนใหม่ได้ organic</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(245,158,11,.1)">💰</div>
+            <div class="item-text"><strong>หา Sponsor ได้ง่ายขึ้น</strong><span>มี Audience Report พร้อมนำเสนอ brand ได้เลย</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(139,92,246,.1)">🏆</div>
+            <div class="item-text"><strong>สร้างรายได้จาก Community</strong><span>Event fee sharing, exclusive content, tier membership</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glow-blue" style="display:flex; flex-direction:column">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem">
+          <div style="width:44px; height:44px; border-radius:12px; background:rgba(79,142,247,.15); display:flex; align-items:center; justify-content:center; font-size:22px">🎮</div>
+          <div>
+            <div style="font-weight:800; font-size:15px">สมาชิก (Gamer)</div>
+            <div style="font-size:11px; color:var(--muted)">คนเล่นเกมในกลุ่ม</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1">
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(16,185,129,.1)">🤝</div>
+            <div class="item-text"><strong>หาเพื่อนเล่นที่ "เคมีตรงกัน"</strong><span>ไม่ใช่แค่ rank เดียวกัน แต่ style เดียวกัน โอกาส toxic ลดลงมาก</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(79,142,247,.1)">🏠</div>
+            <div class="item-text"><strong>ชุมชนที่มีคุณภาพ</strong><span>ไม่มี spam, ไม่มี toxic — scroll feed แล้วเจอแต่ content ที่มีค่า</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(245,158,11,.1)">🎯</div>
+            <div class="item-text"><strong>Event และ Tournament ที่ match กับ level</strong><span>ไม่ถูกโยนไปแข่งกับคนที่เก่งเกินไป หรือง่ายเกินไป</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(139,92,246,.1)">🌟</div>
+            <div class="item-text"><strong>Profile ที่เติบโตและมีความหมาย</strong><span>Synthetic Persona สะท้อน journey จริงในชุมชน</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glow-t" style="display:flex; flex-direction:column">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:1rem">
+          <div style="width:44px; height:44px; border-radius:12px; background:rgba(20,184,166,.15); display:flex; align-items:center; justify-content:center; font-size:22px">🏢</div>
+          <div>
+            <div style="font-weight:800; font-size:15px">Brand / Sponsor</div>
+            <div style="font-size:11px; color:var(--muted)">บริษัทที่อยากเข้าถึงเกมเมอร์</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; flex:1">
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(20,184,166,.1)">📊</div>
+            <div class="item-text"><strong>Audience Insight ที่แม่นยำ</strong><span>รู้ว่า community นี้มีใคร, เล่นอะไร, จ่ายได้เท่าไหร่</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(20,184,166,.1)">🎯</div>
+            <div class="item-text"><strong>Targeted Activation</strong><span>เข้าถึงคน segment ที่ใช่ ไม่ใช่ยิง broad ทั้ง group</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(20,184,166,.1)">📈</div>
+            <div class="item-text"><strong>ROI วัดได้จริง</strong><span>Campaign performance dashboard แบบ real-time</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(20,184,166,.1)">🤝</div>
+            <div class="item-text"><strong>Community Trust</strong><span>เข้าถึงผ่าน admin ที่ community เชื่อใจอยู่แล้ว</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 8: COMPARISON ═══ -->
+  <div class="slide" id="s7">
+    <div class="slide-tag">Competitive Landscape</div>
+    <div class="slide-h2">GuildOS vs. ทางเลือกที่มีอยู่ตอนนี้</div>
+    <div style="margin-top:1.5rem; flex:1; overflow:auto">
+      <div class="tbl-outer" style="border:1px solid var(--border); border-radius:14px; overflow:hidden">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Facebook Group เปล่า</th>
+              <th>Discord ทั่วไป</th>
+              <th>LINE Group</th>
+              <th class="hl">⚔️ GuildOS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>🤖 AI Matchmaking</td><td class="xx">✗ ไม่มี</td><td class="xx">✗ ไม่มี</td><td class="xx">✗ ไม่มี</td><td class="ck hl">✓ NLP-based</td></tr>
+            <tr><td>🛡️ Auto Moderation (Thai)</td><td class="xx">✗ Manual</td><td class="pt">~ Bot พื้นฐาน</td><td class="xx">✗ ไม่มี</td><td class="ck hl">✓ 95% accuracy</td></tr>
+            <tr><td>📊 Member Analytics</td><td class="xx">✗ ไม่มี</td><td class="pt">~ ข้อมูลจำกัด</td><td class="xx">✗ ไม่มี</td><td class="ck hl">✓ Full profiling</td></tr>
+            <tr><td>💰 Monetization Tools</td><td class="xx">✗ ไม่มี</td><td class="pt">~ Server boost</td><td class="xx">✗ ไม่มี</td><td class="ck hl">✓ Multi-stream</td></tr>
+            <tr><td>📄 Sponsor Report</td><td class="xx">✗ ไม่มี</td><td class="xx">✗ ไม่มี</td><td class="xx">✗ ไม่มี</td><td class="ck hl">✓ Auto-generate</td></tr>
+            <tr><td>🇹🇭 Thai Community Focus</td><td class="pt">~ Generic</td><td class="xx">✗ EN-first</td><td class="pt">~ General</td><td class="ck hl">✓ ออกแบบมาสำหรับ TH</td></tr>
+            <tr><td>🔗 FB Group Integration</td><td class="ck">✓ เป็น FB</td><td class="xx">✗ แยกจาก FB</td><td class="xx">✗ แยกจาก FB</td><td class="ck hl">✓ ต่อกับ FB API</td></tr>
+            <tr><td>💲 ราคา Admin</td><td class="ck">ฟรี</td><td class="pt">~฿0–500</td><td class="ck">ฟรี</td><td class="pt hl">฿490–2,990</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px; display:flex; gap:16px; flex-wrap:wrap">
+        <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)"><span class="ck">✓</span> มีฟีเจอร์นี้</div>
+        <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)"><span class="xx">✗</span> ไม่มีเลย</div>
+        <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)"><span class="pt">~</span> มีบางส่วน/จำกัด</div>
+        <div style="margin-left:auto; padding:10px 16px; background:rgba(79,142,247,.1); border:1px solid rgba(79,142,247,.25); border-radius:10px; font-size:12px; color:var(--blue)">
+          ⚡ GuildOS เป็น <strong>เดียว</strong>ที่รวม AI + Thai Gaming + Monetization ในที่เดียว
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 9: GO-TO-MARKET ═══ -->
+  <div class="slide" id="s8">
+    <div class="slide-tag">Go-to-Market Strategy</div>
+    <div class="slide-h2">เริ่มจาก <span class="grad-text">Niche</span> — ขยายสู่ <span class="teal-text">Mainstream</span></div>
+    <div style="margin-top:1.5rem; flex:1; display:flex; flex-direction:column; gap:1.25rem">
+      <!-- Timeline -->
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(79,142,247,.15); border-color:var(--blue); color:var(--blue)">1</div>
+          <div class="tl-phase" style="color:var(--blue)">Q3 2025</div>
+          <div class="tl-name">Niche MVP</div>
+          <div class="tl-body">ROV & MLBB groups ใน TH · 10 pilot admins · validate core AI</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(139,92,246,.15); border-color:var(--violet); color:var(--violet)">2</div>
+          <div class="tl-phase" style="color:var(--violet)">Q4 2025</div>
+          <div class="tl-name">Expand MOBA / FPS</div>
+          <div class="tl-body">50 groups · monetize feature on · first sponsor deal</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(20,184,166,.15); border-color:var(--teal); color:var(--teal)">3</div>
+          <div class="tl-phase" style="color:var(--teal)">Q1–Q2 2026</div>
+          <div class="tl-name">All Game Genres</div>
+          <div class="tl-body">200+ groups · Gacha, Sandbox, PC · ฿1M+ MRR</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:rgba(16,185,129,.15); border-color:var(--green); color:var(--green)">4</div>
+          <div class="tl-phase" style="color:var(--green)">H2 2026</div>
+          <div class="tl-name">SEA Expansion</div>
+          <div class="tl-body">Vietnam · Malaysia · Indonesia · Lifestyle communities</div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div style="font-size:12px; font-weight:700; color:var(--blue); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px">🎯 Target Groups (Phase 1)</div>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:12px">
+            <div style="display:flex; justify-content:space-between; padding:8px; background:var(--bg2); border-radius:8px">
+              <span>ROV Thailand groups</span><span style="color:var(--blue); font-weight:700">~40 กลุ่ม · 5K+</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px; background:var(--bg2); border-radius:8px">
+              <span>MLBB Thailand groups</span><span style="color:var(--blue); font-weight:700">~30 กลุ่ม · 5K+</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px; background:var(--bg2); border-radius:8px">
+              <span>PUBG Mobile Thailand</span><span style="color:var(--blue); font-weight:700">~20 กลุ่ม · 5K+</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px; background:var(--bg2); border-radius:8px">
+              <span>Free Fire Thailand</span><span style="color:var(--blue); font-weight:700">~25 กลุ่ม · 5K+</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:12px; font-weight:700; color:var(--violet); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px">📣 Acquisition Channel</div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(139,92,246,.1)">🤝</div>
+            <div class="item-text"><strong>Direct outreach ถึง admin</strong><span>Slide นี้ + demo video → DM admin กลุ่มใหญ่โดยตรง</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(139,92,246,.1)">🎮</div>
+            <div class="item-text"><strong>KOL / Streamer Partnership</strong><span>Streamer ใช้ GuildOS manage fan community → credibility สูง</span></div>
+          </div>
+          <div class="item-row">
+            <div class="item-icon" style="background:rgba(139,92,246,.1)">🏆</div>
+            <div class="item-text"><strong>Tournament Co-sponsor</strong><span>ร่วมจัด mini tournament → showcase ระบบ match ของ GuildOS</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 10: TECH ═══ -->
+  <div class="slide" id="s9">
+    <div class="slide-tag">Tech Stack</div>
+    <div class="slide-h2">สร้างด้วย <span class="grad-text">Vibe Coding</span> — เร็วกว่าปกติ <span class="teal-text">10 เท่า</span></div>
+    <div class="g2" style="margin-top:1.5rem; flex:1">
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <div class="card">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px">🏗️ Infrastructure</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+            <div style="padding:10px; background:rgba(16,185,129,.06); border:1px solid rgba(16,185,129,.15); border-radius:8px; font-size:12px">
+              <div style="font-weight:700; color:var(--green)">Supabase</div>
+              <div style="color:var(--muted)">PostgreSQL Real-time DB + Auth + Storage</div>
+            </div>
+            <div style="padding:10px; background:rgba(79,142,247,.06); border:1px solid rgba(79,142,247,.15); border-radius:8px; font-size:12px">
+              <div style="font-weight:700; color:var(--blue)">Claude AI</div>
+              <div style="color:var(--muted)">Core AI Engine · NLP · Moderation · Insight</div>
+            </div>
+            <div style="padding:10px; background:rgba(139,92,246,.06); border:1px solid rgba(139,92,246,.15); border-radius:8px; font-size:12px">
+              <div style="font-weight:700; color:var(--violet)">Next.js</div>
+              <div style="color:var(--muted)">Admin Dashboard · React · SSR</div>
+            </div>
+            <div style="padding:10px; background:rgba(20,184,166,.06); border:1px solid rgba(20,184,166,.15); border-radius:8px; font-size:12px">
+              <div style="font-weight:700; color:var(--teal)">Facebook API</div>
+              <div style="color:var(--muted)">Graph API · Group integration · Webhook</div>
+            </div>
+            <div style="padding:10px; background:rgba(245,158,11,.06); border:1px solid rgba(245,158,11,.15); border-radius:8px; font-size:12px">
+              <div style="font-weight:700; color:var(--amber)">LINE Messaging API</div>
+              <div style="color:var(--muted)">Notification + Chatbot + OA integration</div>
+            </div>
+            <div style="padding:10px; background:rgba(239,68,68,.06); border:1px solid rgba(239,68,68,.15); border-radius:8px; font-size:12px">
+              <div style="font-weight:700; color:var(--red)">Discord API</div>
+              <div style="color:var(--muted)">Bot + Slash command + Rich presence</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(79,142,247,.04); border-color:rgba(79,142,247,.2)">
+          <div style="font-size:12px; font-weight:700; color:var(--blue); margin-bottom:8px">⚡ Vibe Coding Advantage</div>
+          <div style="font-size:12px; color:var(--muted); line-height:1.7">ใช้ Natural Language ในการสั่งสร้างระบบผ่าน AI IDE (Cursor, Claude) → dev speed เร็วขึ้น <strong style="color:var(--text)">10x</strong> เทียบกับ traditional dev · ทีมเล็กทำงานได้เร็วกว่า startup ใหญ่</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <div class="card">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:12px">🔄 System Flow</div>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:12px">
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:var(--bg2); border-radius:8px">
+              <span style="color:var(--blue); font-weight:700; min-width:20px">1</span>
+              <span>Admin เชื่อมต่อ Facebook Group กับ GuildOS ผ่าน API</span>
+            </div>
+            <div style="text-align:center; color:var(--dim); font-size:16px">↓</div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:var(--bg2); border-radius:8px">
+              <span style="color:var(--violet); font-weight:700; min-width:20px">2</span>
+              <span>AI วิเคราะห์ posts, members, interactions แบบ real-time</span>
+            </div>
+            <div style="text-align:center; color:var(--dim); font-size:16px">↓</div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:var(--bg2); border-radius:8px">
+              <span style="color:var(--teal); font-weight:700; min-width:20px">3</span>
+              <span>AI Mod ลบ spam อัตโนมัติ · Matchmaker แนะนำ LFP</span>
+            </div>
+            <div style="text-align:center; color:var(--dim); font-size:16px">↓</div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:var(--bg2); border-radius:8px">
+              <span style="color:var(--amber); font-weight:700; min-width:20px">4</span>
+              <span>Admin ดู dashboard + รับ weekly insight report</span>
+            </div>
+            <div style="text-align:center; color:var(--dim); font-size:16px">↓</div>
+            <div style="display:flex; align-items:center; gap:10px; padding:8px; background:var(--bg2); border-radius:8px">
+              <span style="color:var(--green); font-weight:700; min-width:20px">5</span>
+              <span>Admin ส่ง Sponsor Package ให้ brand → สร้างรายได้</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 16px; background:rgba(16,185,129,.06); border:1px solid rgba(16,185,129,.2); border-radius:10px; font-size:12px; color:var(--green)">
+          ✓ PDPA Compliant · ข้อมูลถูก anonymize · ไม่เก็บ personal data โดยตรง
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 11: ASK / CTA ═══ -->
+  <div class="slide" id="s10">
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center; gap:2rem">
+      <div class="logomark" style="font-size:16px; gap:8px">
+        <div class="icon" style="width:48px; height:48px; font-size:22px; border-radius:14px">⚔️</div>
+        <span class="grad-text" style="font-size:24px; font-weight:800">GuildOS</span>
+      </div>
+      <div>
+        <div class="slide-h1" style="font-size:clamp(1.8rem,4vw,3rem)">
+          พร้อมเปลี่ยน Group ของคุณ<br>
+          ให้เป็น <span class="grad-text">Community ที่ทรงพลัง</span> ?
+        </div>
+        <p class="sub" style="margin:1rem auto 0; text-align:center">
+          เชิญ Admin กลุ่มเกมที่สนใจเข้าร่วม <strong style="color:var(--text)">Pilot Program รุ่นแรก</strong><br>
+          ใช้ฟรี 3 เดือน · ทีมงานช่วย setup ให้ทั้งหมด · ผลลัพธ์วัดได้จริง
+        </p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; width:100%; max-width:700px">
+        <div style="padding:16px; background:var(--card); border:1px solid var(--border); border-radius:14px; border-top:3px solid var(--blue)">
+          <div style="font-size:22px; font-weight:800; color:var(--blue)">ฟรี 3 เดือน</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px">Pilot Program สำหรับ<br>Admin รุ่นแรก 20 กลุ่ม</div>
+        </div>
+        <div style="padding:16px; background:var(--card); border:1px solid var(--border); border-radius:14px; border-top:3px solid var(--violet)">
+          <div style="font-size:22px; font-weight:800; color:var(--violet)">Setup ครบ</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px">ทีมเราช่วย onboard<br>ไม่มีค่าใช้จ่ายเพิ่ม</div>
+        </div>
+        <div style="padding:16px; background:var(--card); border:1px solid var(--border); border-radius:14px; border-top:3px solid var(--teal)">
+          <div style="font-size:22px; font-weight:800; color:var(--teal)">วัดผลได้</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px">Engagement report<br>ทุกสัปดาห์</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center">
+        <button class="cta-btn" onclick="alert('ติดต่อทีม GuildOS ได้เลยครับ!')">
+          ✉️ สมัคร Pilot Program
+        </button>
+        <button class="cta-ghost" onclick="alert('กำลัง prepare demo...')">
+          🎬 ดู Demo วิดีโอ
+        </button>
+      </div>
+
+      <div style="font-size:12px; color:var(--dim)">
+        📧 contact@guildos.th &nbsp;·&nbsp; 📱 LINE: @guildos &nbsp;·&nbsp; 🌐 guildos.th
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="go(-1)" title="ก่อนหน้า">←</button>
+    <div class="nav-dots" id="dots"></div>
+    <button class="nav-btn" onclick="go(1)"  title="ถัดไป">→</button>
+    <div class="nav-num slide-num" id="slidenum">1 / 11</div>
+  </div>
+</div>
+
+<script>
+const SLIDES = document.querySelectorAll('.slide');
+const N = SLIDES.length;
+let cur = 0;
+
+const LABELS = [
+  'Cover','Problem','Solution','Market Timing',
+  'Product','Business Model','Value Prop','Competition',
+  'Go-to-Market','Tech Stack','CTA'
+];
+
+// Build dots
+const dotsEl = document.getElementById('dots');
+SLIDES.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.title = LABELS[i];
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  SLIDES[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('on');
+  cur = (n + N) % N;
+  SLIDES[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('on');
+  document.getElementById('slidenum').textContent = (cur+1) + ' / ' + N;
+  document.getElementById('progress').style.width = ((cur+1)/N*100) + '%';
+}
+
+function go(d) { goTo(cur + d); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft'  || e.key === 'PageUp')  { e.preventDefault(); go(-1); }
+});
+
+// Touch swipe
+let tx = 0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const dx = tx - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1);
+});
+
+// Init progress
+document.getElementById('progress').style.width = (1/N*100) + '%';
+</script>
+</body>
+</html>
